@@ -48,6 +48,7 @@
     notify: false,
     place: { id: 'cairo', name: 'القاهرة', country: 'مصر', lat: 30.0444, lng: 31.2357, source: 'city' },
     quranSize: 26,
+    mushafTheme: 'night',
     lastRead: null,
     tasbih: { idx: 0, count: 0, target: 33, rounds: 0 },
     adhkar: {},
@@ -569,6 +570,28 @@
     c.hidden = true;
   }
 
+  var THEME_SUN = 'M12 7.7a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6';
+  var THEME_MOON = 'M20.6 14.3A8.7 8.7 0 0 1 9.7 3.4a8.9 8.9 0 1 0 10.9 10.9z';
+
+  function applyMushafTheme() {
+    var day = S.mushafTheme === 'day';
+    document.body.classList.toggle('day', day);
+    var ico = document.getElementById('theme-ico');
+    var lab = document.getElementById('theme-label');
+    var btn = document.getElementById('btn-mushaf-theme');
+    if (ico) ico.querySelector('path').setAttribute('d', day ? THEME_MOON : THEME_SUN);
+    if (lab) lab.textContent = day ? 'ليلي' : 'نهاري';
+    if (btn) btn.setAttribute('aria-label', day ? 'التبديل إلى الوضع الليلي' : 'التبديل إلى الوضع النهاري');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && document.body.classList.contains('mushaf')) meta.setAttribute('content', day ? '#fbf7ec' : '#14120e');
+  }
+
+  function toggleMushafTheme() {
+    S.mushafTheme = S.mushafTheme === 'day' ? 'night' : 'day';
+    save();
+    applyMushafTheme();
+  }
+
   function openSurah(n) {
     loadQuran().then(function () {
       var s = quran.surahs[n - 1];
@@ -791,6 +814,11 @@
     var parts = h.split('/');
     var name = parts[0] || 'prayer';
     document.body.classList.toggle('mushaf', name === 'quran' && !!parts[1]);
+    applyMushafTheme();
+    if (!document.body.classList.contains('mushaf')) {
+      var tm = document.querySelector('meta[name="theme-color"]');
+      if (tm) tm.setAttribute('content', '#0f5c4e');
+    }
     if (name === 'quran' && parts[1]) {
       setView('quran');
       $('#quran-search').value = '';
@@ -847,6 +875,7 @@
       S.quranSize = Math.max(18, S.quranSize - 2); save(); document.documentElement.style.setProperty('--quran-size', S.quranSize + 'px');
     });
     $('#btn-back-list').addEventListener('click', function () { location.hash = '#/quran'; });
+    $('#btn-mushaf-theme').addEventListener('click', toggleMushafTheme);
     $('#continue-read').addEventListener('click', function () {
       if (S.lastRead) location.hash = '#/quran/' + S.lastRead.s;
     });

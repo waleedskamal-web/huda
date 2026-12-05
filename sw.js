@@ -1,5 +1,5 @@
 /* هُدى — service worker: يعمل التطبيق بدون إنترنت */
-var CACHE = 'huda-v9';
+var CACHE = 'huda-v10';
 var ASSETS = [
   './',
   'index.html',

@@ -340,25 +340,35 @@ body.mushaf{
   --bg:#14120e;--surface:#1a1712;--surface-2:#221d16;
   --ink:#f4e9d3;--muted:#b3a487;--line:#332c21;
   --accent:#d9b877;--accent-ink:#14120e;--accent-soft:#2b2418;--gold:#d9b877;
+  --gold-rgb:217,184,119;
   background:var(--bg);color:var(--ink);
+}
+/* الوضع النهاري: نفس التخطيط بخلفية فاتحة ونص غامق */
+body.mushaf.day{
+  --bg:#fbf7ec;--surface:#fffdf7;--surface-2:#f2ead9;
+  --ink:#241f17;--muted:#6b6152;--line:#e3d8c0;
+  --accent:#8a6a2f;--accent-ink:#fffdf7;--accent-soft:#f1e7d1;--gold:#8a6a2f;
+  --gold-rgb:138,106,47;
 }
 body.mushaf .icon-btn{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
 body.mushaf .reader-bar .chip.ghost{color:var(--accent);border-color:var(--line)}
 body.mushaf .tabbar a[aria-current="page"]{color:var(--gold)}
 
 .surah-band{
-  position:relative;display:flex;align-items:center;justify-content:center;
+  position:relative;color:var(--gold);display:flex;align-items:center;justify-content:center;
   margin:14px 0 6px;padding:14px 18px;border-radius:12px;
   border:1px solid var(--gold);
-  box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgba(217,184,119,.45);
+  box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgba(var(--gold-rgb),.45);
   background:
-    radial-gradient(120% 150% at 50% 0%,rgba(217,184,119,.15),rgba(217,184,119,.02) 72%),
-    repeating-linear-gradient(90deg,rgba(217,184,119,.10) 0 1px,transparent 1px 16px);
+    radial-gradient(120% 150% at 50% 0%,rgba(var(--gold-rgb),.15),rgba(var(--gold-rgb),.02) 72%),
+    repeating-linear-gradient(90deg,rgba(var(--gold-rgb),.10) 0 1px,transparent 1px 16px);
 }
 .surah-band::before,.surah-band::after{
   content:'';position:absolute;top:50%;transform:translateY(-50%);
   width:19px;height:19px;opacity:.9;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpath d='M12 2.2c1.9 4.6 5 7.7 9.6 9.8-4.6 1.9-7.7 5-9.6 9.8-1.9-4.6-5-7.7-9.6-9.8 4.6-1.9 7.7-5 9.6-9.8z'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpath d='M12 2.2c1.9 4.6 5 7.7 9.6 9.8-4.6 1.9-7.7 5-9.6 9.8-1.9-4.6-5-7.7-9.6-9.8 4.6-1.9 7.7-5 9.6-9.8z'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpath d='M12 2.2c1.9 4.6 5 7.7 9.6 9.8-4.6 1.9-7.7 5-9.6 9.8-1.9-4.6-5-7.7-9.6-9.8 4.6-1.9 7.7-5 9.6-9.8z'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
 }
 .surah-band::before{right:11px}
 .surah-band::after{left:11px}
@@ -376,8 +386,10 @@ body.mushaf .basmala{
 }
 body.mushaf .basmala::before,body.mushaf .basmala::after{
   content:'';display:inline-block;width:.62em;height:.62em;margin:0 .7em;
-  vertical-align:.05em;opacity:.75;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpath d='M12 2.2c1.9 4.6 5 7.7 9.6 9.8-4.6 1.9-7.7 5-9.6 9.8-1.9-4.6-5-7.7-9.6-9.8 4.6-1.9 7.7-5 9.6-9.8z'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  vertical-align:.05em;opacity:.75;color:var(--gold);
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpath d='M12 2.2c1.9 4.6 5 7.7 9.6 9.8-4.6 1.9-7.7 5-9.6 9.8-1.9-4.6-5-7.7-9.6-9.8 4.6-1.9 7.7-5 9.6-9.8z'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpath d='M12 2.2c1.9 4.6 5 7.7 9.6 9.8-4.6 1.9-7.7 5-9.6 9.8-1.9-4.6-5-7.7-9.6-9.8 4.6-1.9 7.7-5 9.6-9.8z'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
 }
 body.mushaf .quran-text{
   font-family:'Huda Quran','Huda Naskh',serif;
@@ -385,13 +397,21 @@ body.mushaf .quran-text{
   line-height:3.1;text-align:justify;text-align-last:center;
   color:var(--ink);padding:6px 2px 48px;
 }
-body.mushaf .quran-text .aya.marked{background:rgba(217,184,119,.16)}
+body.mushaf .quran-text .aya.marked{background:rgba(var(--gold-rgb),.16)}
 body.mushaf .quran-text .num{
   display:inline-flex;align-items:center;justify-content:center;
   width:3.1em;height:3.1em;font-size:.48em;line-height:1;padding:0;margin:0 .1em;
   border:0;border-radius:0;white-space:nowrap;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.1'%3E%3Ccircle cx='24' cy='24' r='12.6'/%3E%3Ccircle cx='24' cy='24' r='9.8' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='.85' opacity='.9'%3E%3Ccircle cx='24' cy='7.4' r='3.4'/%3E%3Ccircle cx='35.7' cy='12.3' r='3.4'/%3E%3Ccircle cx='40.6' cy='24' r='3.4'/%3E%3Ccircle cx='35.7' cy='35.7' r='3.4'/%3E%3Ccircle cx='24' cy='40.6' r='3.4'/%3E%3Ccircle cx='12.3' cy='35.7' r='3.4'/%3E%3Ccircle cx='7.4' cy='24' r='3.4'/%3E%3Ccircle cx='12.3' cy='12.3' r='3.4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.1'%3E%3Ccircle cx='24' cy='24' r='12.6'/%3E%3Ccircle cx='24' cy='24' r='9.8' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='.85' opacity='.9'%3E%3Ccircle cx='24' cy='7.4' r='3.4'/%3E%3Ccircle cx='35.7' cy='12.3' r='3.4'/%3E%3Ccircle cx='40.6' cy='24' r='3.4'/%3E%3Ccircle cx='35.7' cy='35.7' r='3.4'/%3E%3Ccircle cx='24' cy='40.6' r='3.4'/%3E%3Ccircle cx='12.3' cy='35.7' r='3.4'/%3E%3Ccircle cx='7.4' cy='24' r='3.4'/%3E%3Ccircle cx='12.3' cy='12.3' r='3.4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='1.1'%3E%3Ccircle cx='24' cy='24' r='12.6'/%3E%3Ccircle cx='24' cy='24' r='9.8' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d9b877' stroke-width='.85' opacity='.9'%3E%3Ccircle cx='24' cy='7.4' r='3.4'/%3E%3Ccircle cx='35.7' cy='12.3' r='3.4'/%3E%3Ccircle cx='40.6' cy='24' r='3.4'/%3E%3Ccircle cx='35.7' cy='35.7' r='3.4'/%3E%3Ccircle cx='24' cy='40.6' r='3.4'/%3E%3Ccircle cx='12.3' cy='35.7' r='3.4'/%3E%3Ccircle cx='7.4' cy='24' r='3.4'/%3E%3Ccircle cx='12.3' cy='12.3' r='3.4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
   color:var(--gold);transform:none;vertical-align:-.28em;
 }
 
 body.mushaf .quran-text .tail{white-space:nowrap}
+
+/* زرار الوضع الليلي / النهاري */
+body.mushaf .theme-btn{width:auto;height:38px;display:inline-flex;align-items:center;justify-content:center;
+  gap:5px;padding:0 10px;font-size:12.5px;white-space:nowrap}
+body.mushaf .theme-btn svg{width:17px;height:17px;display:block}
+body.mushaf .theme-btn span{color:var(--ink);opacity:.85}
