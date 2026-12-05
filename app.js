@@ -576,8 +576,8 @@
       $('#quran-home').hidden = true;
       $('#quran-results').hidden = true;
       $('#quran-reader').hidden = false;
-      $('#surah-head').innerHTML = '<h2>سورة ' + esc(s.name) + '</h2><div class="muted">' +
-        ayahCount(s.ayat.length) + ' · ' + (s.type === 'Meccan' ? 'مكية' : 'مدنية') + ' · ترتيبها ' + ar(s.n) + '</div>';
+      $('#surah-head').innerHTML = '<div class="surah-band"><h2>سُورَةُ ' + esc(s.name) + '</h2></div>' +
+        '<div class="muted">' + ayahCount(s.ayat.length) + ' · ' + (s.type === 'Meccan' ? 'مكية' : 'مدنية') + ' · ترتيبها ' + ar(s.n) + '</div>';
       var html = '';
       var ayat = s.ayat.slice();
       var sp = basmalaSplit(s, ayat[0]);
@@ -586,8 +586,11 @@
         ayat[0] = sp.rest;
       }
       ayat.forEach(function (t, i) {
-        html += '<span class="aya" id="a' + (i + 1) + '" data-a="' + (i + 1) + '">' + esc(t) +
-          ' <span class="num">' + ar(i + 1) + '</span></span> ';
+        var cut = t.lastIndexOf(' ');
+        var head = cut > 0 ? t.slice(0, cut + 1) : '';
+        var tail = cut > 0 ? t.slice(cut + 1) : t;
+        html += '<span class="aya" id="a' + (i + 1) + '" data-a="' + (i + 1) + '">' + esc(head) +
+          '<span class="tail">' + esc(tail) + ' <span class="num">' + ar(i + 1) + '</span></span></span> ';
       });
       $('#quran-text').innerHTML = html;
       document.body.dataset.surah = s.n;
@@ -787,6 +790,7 @@
     var h = (location.hash || '').replace(/^#\/?/, '');
     var parts = h.split('/');
     var name = parts[0] || 'prayer';
+    document.body.classList.toggle('mushaf', name === 'quran' && !!parts[1]);
     if (name === 'quran' && parts[1]) {
       setView('quran');
       $('#quran-search').value = '';

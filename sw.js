@@ -1,5 +1,5 @@
 /* هُدى — service worker: يعمل التطبيق بدون إنترنت */
-var CACHE = 'huda-v8';
+var CACHE = 'huda-v9';
 var ASSETS = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ var ASSETS = [
   'data/adhkar.json',
   'data/places.json',
   'fonts/noto-naskh-arabic.woff2',
+  'fonts/amiri-quran.woff2',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png'
