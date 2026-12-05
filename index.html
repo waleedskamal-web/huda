@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هُدى — مواقيت الصلاة والقبلة والأذكار والمصحف</title>
+<meta name="description" content="تطبيق إسلامي مجاني يعمل بدون إنترنت: مواقيت الصلاة والقبلة والأذكار والسبحة والمصحف. بلا إعلانات ولا حسابات ولا تتبّع.">
+<meta name="theme-color" content="#0f5c4e">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="app-head">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 3.4a9 9 0 1 0 3.9 13.9 8 8 0 0 1-3.9-13.9Z" fill="currentColor"/></svg>
+    <span>هُدى</span>
+  </div>
+  <div class="head-meta">
+    <span id="hijri-date"></span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= المواقيت ================= -->
+  <section id="view-prayer" class="view" hidden>
+    <div class="row-between">
+      <button id="btn-place" class="chip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor"/></svg>
+        <span id="place-name">جارٍ تحديد الموقع…</span>
+      </button>
+      <button id="btn-locate" class="chip ghost" type="button">تحديث الموقع</button>
+    </div>
+
+    <div class="next-card">
+      <div class="next-top">
+        <span class="next-label">الصلاة القادمة</span>
+        <span class="next-count" id="next-count">—</span>
+      </div>
+      <div class="next-main">
+        <span class="next-name" id="next-name">—</span>
+        <span class="next-time" id="next-time"></span>
+      </div>
+      <div class="next-bar"><span id="next-progress"></span></div>
+      <div class="next-foot" id="next-foot"></div>
+    </div>
+
+    <ul class="prayer-list" id="prayer-list" aria-label="مواقيت الصلاة اليوم"></ul>
+
+    <details class="card settings" id="settings-card">
+      <summary>إعدادات الحساب والتنبيه</summary>
+      <div class="field">
+        <label for="sel-method">طريقة حساب المواقيت</label>
+        <select id="sel-method"></select>
+      </div>
+      <div class="field">
+        <label for="sel-madhab">مذهب وقت العصر</label>
+        <select id="sel-madhab">
+          <option value="shafi">الجمهور (شافعي ومالكي وحنبلي)</option>
+          <option value="hanafi">الحنفي</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sel-lead">التنبيه قبل الأذان</label>
+        <select id="sel-lead">
+          <option value="0">بدون تنبيه مسبق</option>
+          <option value="5">قبل ٥ دقائق</option>
+          <option value="10">قبل ١٠ دقائق</option>
+          <option value="15">قبل ١٥ دقيقة</option>
+          <option value="20">قبل ٢٠ دقيقة</option>
+          <option value="30">قبل ٣٠ دقيقة</option>
+        </select>
+      </div>
+      <button id="btn-notify" class="btn" type="button">تشغيل التنبيهات</button>
+      <p class="hint" id="notify-hint"></p>
+      <p class="hint">المواقيت محسوبة فلكيًا من إحداثيات موقعك، وليست جدولًا رسميًا لمسجد بعينه. راجع مسجدك عند الشك.</p>
+    </details>
+  </section>
+
+  <!-- ================= القبلة ================= -->
+  <section id="view-qibla" class="view" hidden>
+    <div class="compass-wrap">
+      <div class="compass" id="compass">
+        <div class="compass-ring" id="compass-ring">
+          <span class="card-dir d0">ش</span>
+          <span class="card-dir d90">ق</span>
+          <span class="card-dir d180">ج</span>
+          <span class="card-dir d270">غ</span>
+        </div>
+        <div class="kaaba-ring" id="kaaba-ring" aria-hidden="true"><span class="kaaba-icon">🕋</span></div>
+        <div class="needle" id="needle" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><path d="M50 16 58 50 50 46 42 50Z" fill="#b08a3e"/><path d="M50 84 42 50 50 54 58 50Z" fill="currentColor" opacity=".22"/></svg>
+        </div>
+      </div>
+      <div class="qibla-readout">
+        <div class="qibla-deg" id="qibla-deg" dir="ltr">—</div>
+        <div class="muted" id="qibla-dist"></div>
+        <div class="muted" id="heading-now"></div>
+      </div>
+      <button id="btn-compass" class="btn" type="button">تشغيل البوصلة</button>
+      <p class="hint" id="compass-hint">اتجاه القبلة محسوب من موقعك إلى الكعبة. إن لم تعمل البوصلة فاستخدم الرقم أعلاه مع بوصلة الهاتف.</p>
+    </div>
+  </section>
+
+  <!-- ================= الأذكار ================= -->
+  <section id="view-adhkar" class="view" hidden>
+    <div class="chips" id="adhkar-tabs" role="tablist"></div>
+    <p class="hint" id="adhkar-note"></p>
+    <p class="adhkar-progress" id="adhkar-progress"></p>
+    <div id="adhkar-list" class="adhkar-list"></div>
+    <button id="btn-adhkar-reset" class="btn ghost small" type="button">تصفير عدّادات هذا القسم</button>
+  </section>
+
+  <!-- ================= السبحة ================= -->
+  <section id="view-tasbih" class="view" hidden>
+    <div class="tasbih-pick chips" id="tasbih-pick"></div>
+    <button id="tasbih-btn" class="tasbih-btn" type="button" aria-label="عدّ التسبيح">
+      <span class="tasbih-count" id="tasbih-count">٠</span>
+      <span class="tasbih-sub" id="tasbih-sub">من ٣٣</span>
+    </button>
+    <div class="row-between tasbih-tools">
+      <button id="btn-tasbih-target" class="chip ghost" type="button">الهدف: ٣٣</button>
+      <button id="btn-tasbih-reset" class="chip ghost" type="button">تصفير</button>
+    </div>
+    <p class="hint" id="tasbih-rounds"></p>
+  </section>
+
+  <!-- ================= المصحف ================= -->
+  <section id="view-quran" class="view" hidden>
+    <div class="search-wrap">
+      <input id="quran-search" type="search" inputmode="search" placeholder="ابحث في المصحف…" autocomplete="off">
+      <button id="btn-search-clear" class="chip ghost small" type="button" hidden>إلغاء</button>
+    </div>
+    <div id="quran-home">
+      <button id="continue-read" class="continue-card" type="button" hidden>
+        <span class="muted">متابعة القراءة</span>
+        <strong id="continue-label"></strong>
+      </button>
+      <ul id="surah-list" class="surah-list"></ul>
+    </div>
+    <div id="quran-reader" hidden>
+      <div class="reader-bar">
+        <button id="btn-back-list" class="chip ghost small" type="button">← السور</button>
+        <div class="reader-tools">
+          <button id="btn-font-minus" class="icon-btn" type="button" aria-label="تصغير الخط">ـ</button>
+          <button id="btn-font-plus" class="icon-btn" type="button" aria-label="تكبير الخط">+</button>
+        </div>
+      </div>
+      <div class="surah-head" id="surah-head"></div>
+      <div class="quran-text" id="quran-text"></div>
+    </div>
+    <div id="quran-results" hidden></div>
+  </section>
+
+  <!-- ================= عن التطبيق ================= -->
+  <section id="view-about" class="view" hidden>
+    <h1 class="page-title">عن التطبيق</h1>
+    <p>هُدى تطبيق ويب مجاني للاستخدام الشخصي: مواقيت الصلاة، القبلة، الأذكار، السبحة، والمصحف كاملًا للقراءة والبحث. يعمل بدون إنترنت بعد أول فتح، ويمكن تثبيته على الشاشة الرئيسية.</p>
+    <ul class="plain">
+      <li>بلا إعلانات، بلا حسابات، بلا تتبّع، وبلا أي خدمة مدفوعة.</li>
+      <li>لا يُرسل التطبيق موقعك ولا أي بيانات إلى أي خادم: كل الحساب يحدث داخل هاتفك.</li>
+      <li>لا صوتيات في هذه النسخة.</li>
+    </ul>
+
+    <h2>نص المصحف</h2>
+    <p>النص القرآني من مشروع تنزيل (Tanzil Project)، بالنص العثماني بعلامات الوقف والسجدة، ويُستخدم كما هو دون أي تغيير. الترخيص: المشاع الإبداعي — نَسب المُصنَّف ٣.٠ (CC BY 3.0).</p>
+    <pre class="license" dir="ltr">Tanzil Quran Text
+Copyright (C) 2007-2021 Tanzil Project
+License: Creative Commons Attribution 3.0
+
+This copy of the Quran text is carefully produced, highly
+verified and continuously monitored by a group of specialists
+in Tanzil Project.
+
+TERMS OF USE:
+- Permission is granted to copy and distribute verbatim copies
+  of this text, but CHANGING IT IS NOT ALLOWED.
+- This Quran text can be used in any website or application,
+  provided that its source (Tanzil Project) is clearly indicated,
+  and a link is made to tanzil.net to enable users to keep
+  track of changes.
+- This copyright notice shall be included in all verbatim copies
+  of the text, and shall be reproduced appropriately in all files
+  derived from or containing substantial portion of this text.
+
+Please check updates at: http://tanzil.net/updates/</pre>
+    <p class="muted">المصدر: <a href="https://tanzil.net/" rel="noopener">tanzil.net</a></p>
+
+    <h2>الأذكار</h2>
+    <p>نصوص الأذكار من كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، كما هي في نسخته المنشورة على hisnmuslim.com، دون تغيير في الألفاظ. ما بين الأقواس المربعة زيادة من الكتاب نفسه.</p>
+
+    <h2>حساب المواقيت</h2>
+    <p>تستخدم المكتبة المفتوحة adhan-js (رخصة MIT) لحساب المواقيت فلكيًا من إحداثيات موقعك. طرق الحساب المتاحة مأخوذة من تعريفات الهيئات المعروفة، ويمكنك تغييرها من الإعدادات.</p>
+
+    <h2>الخط</h2>
+    <p>خط المصحف: Noto Naskh Arabic، برخصة SIL Open Font License 1.1، مضمّن داخل التطبيق ليعمل بدون إنترنت.</p>
+
+    <h2>حدود معروفة</h2>
+    <ul class="plain">
+      <li>التنبيه قبل الأذان يعمل والتطبيق مفتوح أو في الخلفية قريبًا، وقد يعمل في الخلفية إن سمح أندرويد بذلك؛ لا يوجد إشعار مضمون والتطبيق مغلق تمامًا في هذه النسخة.</li>
+      <li>البوصلة تحتاج حسّاس اتجاه في الهاتف، وقد تحتاج معايرة بتحريك الهاتف على شكل رقم ٨.</li>
+      <li>المواقيت تقديرية بحسب طريقة الحساب، وقد تختلف دقائق عن مسجدك.</li>
+    </ul>
+    <p class="muted" id="about-version"></p>
+  </section>
+
+  <footer class="app-foot">
+    <a href="#/about">عن التطبيق والتراخيص</a>
+  </footer>
+</main>
+
+<nav class="tabbar" aria-label="أقسام التطبيق">
+  <a href="#/prayer" data-tab="prayer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3Z" fill="currentColor"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <span>المواقيت</span>
+  </a>
+  <a href="#/qibla" data-tab="qibla">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11Z" fill="currentColor"/></svg>
+    <span>القبلة</span>
+  </a>
+  <a href="#/adhkar" data-tab="adhkar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.4" fill="currentColor"/><circle cx="7" cy="12" r="2.4" fill="currentColor"/><circle cx="17" cy="12" r="2.4" fill="currentColor"/><circle cx="12" cy="18" r="2.4" fill="currentColor"/></svg>
+    <span>الأذكار</span>
+  </a>
+  <a href="#/tasbih" data-tab="tasbih">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+    <span>السبحة</span>
+  </a>
+  <a href="#/quran" data-tab="quran">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17.5H7.5A2.5 2.5 0 0 0 5 22V4.5Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M9 6.5h6M9 10h6" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>المصحف</span>
+  </a>
+</nav>
+
+<script src="vendor/adhan.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
