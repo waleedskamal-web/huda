@@ -135,7 +135,8 @@
     } catch (e) { return ''; }
   }
 
-  function toast(msg) {
+  function toast(msg, opts) {
+    if (opts && opts.notInReader && document.body.classList.contains('mushaf')) return;
     var el = $('#toast');
     if (!el) {
       el = document.createElement('div');
@@ -263,7 +264,7 @@
     btn.textContent = 'جارٍ التحديد…';
     if (!navigator.geolocation) {
       btn.disabled = false; btn.textContent = 'تحديث الموقع';
-      toast('المتصفح لا يدعم تحديد الموقع');
+      toast('المتصفح لا يدعم تحديد الموقع', { notInReader: true });
       return;
     }
     navigator.geolocation.getCurrentPosition(function (pos) {
@@ -274,10 +275,10 @@
       };
       save(); renderPrayer(); renderQibla(); scheduleNotifications();
       btn.disabled = false; btn.textContent = 'تحديث الموقع';
-      toast('تم تحديد موقعك');
+      toast('تم تحديد موقعك', { notInReader: true });
     }, function (err) {
       btn.disabled = false; btn.textContent = 'تحديث الموقع';
-      toast(err && err.code === 1 ? 'لم تسمح بالوصول إلى الموقع — اختر مدينتك' : 'تعذّر تحديد الموقع — اختر مدينتك');
+      toast(err && err.code === 1 ? 'لم تسمح بالوصول إلى الموقع — اختر مدينتك' : 'تعذّر تحديد الموقع — اختر مدينتك', { notInReader: true });
       if (err && err.code === 1 && !opts.auto) openCityPicker();
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 600000 });
   }
@@ -815,6 +816,9 @@
     var name = parts[0] || 'prayer';
     document.body.classList.toggle('mushaf', name === 'quran' && !!parts[1]);
     applyMushafTheme();
+    if (document.body.classList.contains('mushaf')) {
+      var tt = $('#toast'); if (tt) tt.classList.remove('show');
+    }
     if (!document.body.classList.contains('mushaf')) {
       var tm = document.querySelector('meta[name="theme-color"]');
       if (tm) tm.setAttribute('content', '#0f5c4e');
